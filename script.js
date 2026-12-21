@@ -15,7 +15,7 @@ document.getElementById("add").addEventListener("click", () => {
 
   totalAmount += Number(pri.value);
   tot.textContent = totalAmount;
-
-  inpt.style.display = "none";
-  pri.style.display = "none";
+	inpt.value="";
+	pri.value="";
+  
 });
