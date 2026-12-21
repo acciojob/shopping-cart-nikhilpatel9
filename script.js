@@ -1,25 +1,37 @@
-const inpt = document.getElementById("item-name-input");
-const pri = document.getElementById("item-price-input");
-
-const tot = document.getElementById("total");
+const nameInput = document.getElementById("item-name-input");
+const priceInput = document.getElementById("item-price-input");
+const addBtn = document.getElementById("add");
+const tbody = document.getElementById("ans");
+const totalEl = document.getElementById("total");
 
 let totalAmount = 0;
 
-document.getElementById("add").addEventListener("click", () => {
-  const ans = document.getElementById("ans");
-const inptN = document.createElement("td");
-const priN = document.createElement("td");
-const trd = document.createElement("tr");
-  if (inpt.value.trim() === "" || pri.value.trim() === "") return;
+addBtn.addEventListener("click", () => {
+  const name = nameInput.value.trim();
+  const price = Number(priceInput.value);
 
-  inptN.textContent = inpt.value;
-  priN.textContent = pri.value;
-  trd.appendChild(inptN);
-  trd.appendChild(priN);
-	ans.appendChild(trd);
-  totalAmount += Number(pri.value);
-  tot.textContent = totalAmount;
-	inpt.value="";
-	pri.value="";
-  
+  // Validate: name non-empty, price is a positive finite number
+  if (name === "" || priceInput.value.trim() === "" || !Number.isFinite(price) || price <= 0) {
+    return;
+  }
+
+  // Build the row
+  const tr = document.createElement("tr");
+  const nameCell = document.createElement("td");
+  const priceCell = document.createElement("td");
+
+  nameCell.textContent = name;
+  priceCell.textContent = price;
+
+  tr.appendChild(nameCell);
+  tr.appendChild(priceCell);
+  tbody.appendChild(tr);
+
+  // Update total
+  totalAmount += price;
+  totalEl.textContent = totalAmount;
+
+  // Clear inputs
+  nameInput.value = "";
+  priceInput.value = "";
 });
