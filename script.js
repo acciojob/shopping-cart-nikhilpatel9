@@ -7,8 +7,8 @@ let totalAmount = 0;
 
 document.getElementById("add").addEventListener("click", () => {
   const ans = document.getElementById("ans");
-const inptN = document.createElement("dt");
-const priN = document.createElement("dt");
+const inptN = document.createElement("td");
+const priN = document.createElement("td");
 const trd = document.createElement("tr");
   if (inpt.value.trim() === "" || pri.value.trim() === "") return;
 
